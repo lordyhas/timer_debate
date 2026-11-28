@@ -102,8 +102,45 @@ flutter build linux --release      # Linux
 flutter build web --release        # Web, dans build/web
 ```
 
-Les builds Android de release sont encore signés avec la clé de debug, comme
-dans le modèle Flutter. Il faudra configurer une clé de release avant de publier.
+### Signature Android
+
+La clé de signature Android de release n'est jamais versionnée.
+
+- **En local**, la clé est lue dans `android/key.properties` (ignoré par git) :
+
+  ```properties
+  storeFile=/chemin/vers/timer-debate-release.jks
+  storePassword=...
+  keyAlias=release
+  keyPassword=...
+  ```
+
+- **En CI**, elle vient des secrets GitHub `KEYSTORE_BASE64`,
+  `KEYSTORE_PASSWORD`, `KEY_ALIAS` et `KEY_PASSWORD`.
+
+Sans ces valeurs, un build de release est signé avec la clé de debug, ce qui
+convient pour tester mais pas pour publier.
+
+## CI/CD et releases
+
+Deux workflows GitHub Actions se trouvent dans `.github/workflows/` :
+
+| Workflow | Déclencheur | Ce qu'il fait |
+|---|---|---|
+| `ci.yml` | chaque pull request, chaque push sur `main` ou `production` | vérifie les traductions générées, `flutter analyze`, `flutter test` |
+| `release.yml` | merge (push) dans `production` | analyse et teste, compile l'APK Android signé, puis crée la release GitHub `v<version>` avec l'APK |
+
+Pour publier une version :
+
+1. Augmentez `version` dans `pubspec.yaml`, par exemple de `1.0.0+1` à
+   `1.0.1+2`. Le nombre après `+` est le `versionCode` Android : il doit
+   toujours augmenter.
+2. Mergez ce changement dans `main`.
+3. Ouvrez une pull request de `main` vers `production`, puis mergez-la.
+
+La release est taguée `v1.0.1`, et l'APK s'appelle `timer-liduc-v1.0.1.apk`. Si
+cette version a déjà été publiée, le workflow échoue volontairement au lieu
+d'écraser l'ancienne release.
 
 ## Structure du projet
 
@@ -135,6 +172,7 @@ lib/
     └── widgets/                # Cadran, frise des discours, commandes, POI
 test/                           # Tests unitaires et de widgets
 docs/                           # Règles LiDUC, architecture et captures d'écran
+.github/workflows/              # CI (analyse + tests) et release Android
 ```
 
 L'architecture est décrite dans [docs/architecture.md](docs/architecture.md).
@@ -142,7 +180,8 @@ L'architecture est décrite dans [docs/architecture.md](docs/architecture.md).
 ## Contribuer
 
 1. Créez une branche à partir de `main`.
-2. Gardez `flutter analyze` sans erreur et `flutter test` au vert.
+2. Gardez `flutter analyze` sans erreur et `flutter test` au vert. La CI le
+   vérifie sur chaque pull request.
 3. Documentez les API publiques (`///`). Pour toute règle de temps, citez le
    passage du guide LiDUC.
 4. Les textes de l'interface vont dans `lib/l10n/app_fr.arb` (modèle) et
@@ -169,6 +208,10 @@ timing Canadian parliamentary debates under the LiDUC rules.
 - POI stopwatch (10 s question, 20 s total), vibration alerts on Android and iOS,
   screen kept on, keyboard shortcuts (`Space`, `R`, `←` `→`), French and English,
   light and dark themes.
+
+CI runs analysis and tests on every pull request. Merging into `production`
+builds a signed Android APK and publishes it as a GitHub Release tagged with the
+`pubspec.yaml` version, so bump it first.
 
 Screenshots are in the [Captures d'écran](#captures-décran) section above.
 
