@@ -1,0 +1,134 @@
+{
+  "@@locale": "fr",
+
+  "appTitle": "Timer LiDUC",
+  "homeSubtitle": "Chronomètre de débat parlementaire canadien",
+  "roundModeTitle": "Ronde complète",
+  "roundModeDescription": "Tous les discours dans l'ordre, selon le format choisi par chaque équipe.",
+  "freeModeTitle": "Discours libre",
+  "freeModeDescription": "Un seul discours, à partir d'un preset ou de durées personnalisées.",
+  "settings": "Réglages",
+
+  "government": "Gouvernement",
+  "opposition": "Opposition",
+  "formatStandard": "Standard",
+  "formatExtended": "Allongé",
+  "governmentFormatHint": "{format, select, extended{Ouverture 7:00, clôture 3:00} other{Ouverture 6:00, clôture 4:00}}",
+  "@governmentFormatHint": {
+    "placeholders": { "format": { "type": "String" } }
+  },
+  "oppositionFormatHint": "{format, select, extended{Le MO ouvre, puis le CO parle 10:00} other{CO 7:00, MO 7:00, puis clôture du CO 3:00}}",
+  "@oppositionFormatHint": {
+    "placeholders": { "format": { "type": "String" } }
+  },
+  "includePreparation": "Inclure la préparation",
+  "includePreparationHint": "15:00 après le dévoilement de la motion",
+  "speechOrder": "Ordre des discours",
+  "teamTotals": "17:00 de parole par équipe",
+  "startRound": "Commencer la ronde",
+
+  "rolePrimeMinister": "Premier ministre",
+  "roleLeaderOfOpposition": "Chef de l'opposition",
+  "roleMinisterOfCrown": "Ministre de la Couronne",
+  "roleMemberOfOpposition": "Membre de l'opposition",
+  "abbrPrimeMinister": "PM",
+  "abbrLeaderOfOpposition": "CO",
+  "abbrMinisterOfCrown": "MC",
+  "abbrMemberOfOpposition": "MO",
+
+  "kindPreparation": "Préparation",
+  "kindOpening": "Ouverture",
+  "kindReply": "Réponse",
+  "kindClosing": "Clôture",
+  "kindReplyAndClosing": "Réponse et clôture",
+  "kindCustom": "Discours personnalisé",
+
+  "phasePreparation": "Préparation",
+  "phaseProtected": "Temps protégé",
+  "phaseOpen": "Questions permises",
+  "phaseGrace": "Temps de grâce",
+  "phaseOvertime": "Dépassement",
+  "phaseReady": "Prêt",
+  "phasePaused": "En pause",
+
+  "ofDuration": "sur {time}",
+  "@ofDuration": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "fullyProtected": "Entièrement protégé",
+  "noProtectedTime": "Aucun temps protégé",
+  "protectedSummary": "Protégé : {start} au début, {end} à la fin",
+  "@protectedSummary": {
+    "placeholders": {
+      "start": { "type": "String" },
+      "end": { "type": "String" }
+    }
+  },
+
+  "start": "Démarrer",
+  "pause": "Pause",
+  "resume": "Reprendre",
+  "reset": "Réinitialiser",
+  "nextSpeech": "Discours suivant",
+  "previousSpeech": "Discours précédent",
+  "speechList": "Discours de la ronde",
+  "roundFinished": "Ronde terminée",
+  "keyboardHint": "Espace : démarrer / pause · R : réinitialiser · ← → : discours",
+
+  "poi": "POI",
+  "poiTooltip": "Chronométrer un point d'information",
+  "poiQuestion": "Question",
+  "poiAnswer": "Réponse",
+  "poiDone": "Terminé",
+  "close": "Fermer",
+
+  "switchSpeechTitle": "Changer de discours ?",
+  "switchSpeechBody": "Le chronomètre en cours sera remis à zéro.",
+  "cancel": "Annuler",
+  "switchSpeechConfirm": "Changer",
+  "leaveTitle": "Quitter le chronomètre ?",
+  "leaveBody": "Le chronomètre en cours sera arrêté.",
+  "leaveConfirm": "Quitter",
+
+  "presets": "Presets",
+  "presetSevenMinutes": "Ouverture ou réponse",
+  "customSpeech": "Personnalisé",
+  "customSpeechHint": "Réglez la durée et les temps protégés.",
+  "duration": "Durée",
+  "protectedStart": "Temps protégé au début",
+  "protectedEnd": "Temps protégé à la fin",
+  "startSpeech": "Démarrer ce discours",
+
+  "settingsTimer": "Chronomètre",
+  "graceLabel": "Temps de grâce",
+  "graceHint": "Après la fin du temps de parole, avant le dépassement.",
+  "secondsShort": "{count} s",
+  "@secondsShort": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "settingsAlerts": "Alertes",
+  "vibration": "Vibration",
+  "vibrationHint": "Android et iOS. Un motif différent par alerte.",
+  "warnThirty": "Alerte à 30 secondes",
+  "warnTen": "Alerte à 10 secondes",
+  "settingsDisplay": "Affichage",
+  "theme": "Thème",
+  "themeSystem": "Système",
+  "themeLight": "Clair",
+  "themeDark": "Sombre",
+  "language": "Langue",
+  "languageSystem": "Appareil",
+  "keepScreenOn": "Garder l'écran allumé",
+  "keepScreenOnHint": "Pendant qu'un discours est en cours.",
+  "about": "À propos",
+  "rulesSource": "Règles : Guide du débat de la LiDUC (version du 27 mai 2020).",
+
+  "remainingSemantics": "Temps restant : {time}",
+  "@remainingSemantics": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "overtimeSemantics": "Temps dépassé : {time}",
+  "@overtimeSemantics": {
+    "placeholders": { "time": { "type": "String" } }
+  }
+}
