@@ -103,7 +103,12 @@ class _RoundSetupPageState extends State<RoundSetupPage> {
               const SizedBox(height: 24),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Row(
+                // Wraps under the title on narrow screens.
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 12,
+                  runSpacing: 2,
                   children: [
                     Text(
                       l10n.speechOrder,
@@ -111,7 +116,6 @@ class _RoundSetupPageState extends State<RoundSetupPage> {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    const Spacer(),
                     Text(
                       l10n.teamTotals,
                       style: theme.textTheme.bodySmall?.copyWith(

@@ -25,6 +25,9 @@ class PoiTimer extends StatefulWidget {
   /// Longest time for the question and the answer together.
   static const totalTime = Duration(seconds: 20);
 
+  /// Fixed height, so the layout does not move when a POI starts.
+  static const double height = 76;
+
   @override
   State<PoiTimer> createState() => _PoiTimerState();
 }
@@ -70,7 +73,7 @@ class _PoiTimerState extends State<PoiTimer> {
     final theme = Theme.of(context);
 
     return SizedBox(
-      height: 64,
+      height: PoiTimer.height,
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 200),
         child: !_active

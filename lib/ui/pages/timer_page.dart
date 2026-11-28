@@ -238,10 +238,16 @@ class _TimerViewState extends State<_TimerView> {
                   child: SafeArea(
                     child: LayoutBuilder(
                       builder: (context, constraints) {
-                        final wide =
-                            constraints.maxWidth >= 840 &&
+                        final landscape =
                             constraints.maxWidth > constraints.maxHeight;
-                        return wide ? _wideLayout() : _narrowLayout();
+                        // Phones in landscape: too short for a column.
+                        if (landscape && constraints.maxHeight < 560) {
+                          return _compactLandscapeLayout(constraints.maxWidth);
+                        }
+                        if (landscape && constraints.maxWidth >= 840) {
+                          return _wideLayout();
+                        }
+                        return _narrowLayout();
                       },
                     ),
                   ),
@@ -325,6 +331,44 @@ class _TimerViewState extends State<_TimerView> {
     );
   }
 
+  /// Dial on the left, everything else in a scrollable column on the right.
+  Widget _compactLandscapeLayout(double width) {
+    return BlocBuilder<RoundCubit, RoundState>(
+      builder: (context, round) => Row(
+        children: [
+          Expanded(child: _dialArea()),
+          SizedBox(
+            width: (width * 0.5).clamp(300.0, 420.0),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(top: 8),
+              child: Column(
+                children: [
+                  if (!round.isSingle)
+                    SpeechTimeline(
+                      speeches: round.speeches,
+                      index: round.index,
+                      done: round.done,
+                      onSelect: _goTo,
+                    ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                    child: SpeechHeader(
+                      spec: round.current,
+                      position: round.isSingle
+                          ? null
+                          : '${round.index + 1} / ${round.speeches.length}',
+                    ),
+                  ),
+                  _bottomArea(round),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _dialArea() {
     return Center(
       child: Padding(
@@ -360,7 +404,7 @@ class _TimerViewState extends State<_TimerView> {
                 )
               else if (over && !round.hasNext && !round.isSingle)
                 SizedBox(
-                  height: 64,
+                  height: PoiTimer.height,
                   child: Center(
                     child: Chip(
                       avatar: const Icon(Icons.flag_rounded),
@@ -369,7 +413,7 @@ class _TimerViewState extends State<_TimerView> {
                   ),
                 )
               else
-                const SizedBox(height: 64),
+                const SizedBox(height: PoiTimer.height),
               const SizedBox(height: 8),
               TimerControls(
                 status: timer.status,
