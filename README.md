@@ -52,7 +52,11 @@ Les détails et les sources sont dans [docs/regles-liduc.md](docs/regles-liduc.m
 
 ## Captures d'écran
 
-*À venir, après les tests sur appareil.*
+Sur Android (thème sombre) :
+
+| Accueil | Configuration de la ronde | Temps protégé | Questions permises + POI |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/accueil.png" width="200" alt="Écran d'accueil : Ronde complète ou Discours libre"> | <img src="docs/screenshots/ronde.png" width="200" alt="Configuration de la ronde : format de chaque équipe et ordre des discours"> | <img src="docs/screenshots/temps-protege.png" width="200" alt="Chrono pendant le temps protégé, anneau et fond ambre"> | <img src="docs/screenshots/questions-poi.png" width="200" alt="Chrono pendant les questions permises, avec le mini-chrono POI"> |
 
 ## Prérequis
 
@@ -130,7 +134,7 @@ lib/
     ├── pages/                  # Accueil, ronde, discours libre, chrono, réglages
     └── widgets/                # Cadran, frise des discours, commandes, POI
 test/                           # Tests unitaires et de widgets
-docs/                           # Règles LiDUC et architecture
+docs/                           # Règles LiDUC, architecture et captures d'écran
 ```
 
 L'architecture est décrite dans [docs/architecture.md](docs/architecture.md).
@@ -165,6 +169,8 @@ timing Canadian parliamentary debates under the LiDUC rules.
 - POI stopwatch (10 s question, 20 s total), vibration alerts on Android and iOS,
   screen kept on, keyboard shortcuts (`Space`, `R`, `←` `→`), French and English,
   light and dark themes.
+
+Screenshots are in the [Captures d'écran](#captures-décran) section above.
 
 Run it with `flutter pub get` and then `flutter run`. Test it with
 `flutter analyze` and `flutter test`.
