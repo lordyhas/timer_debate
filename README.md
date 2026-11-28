@@ -1,7 +1,7 @@
 # Timer LiDUC
 
 Chronomètre pour le **débat parlementaire canadien** tel que pratiqué à la
-[LiDUC](https://liduc.org) (Ligue de Débat Universitaire et Collégiale).
+LiDUC (Ligue de Débat Universitaire et Collégiale).
 L'app connaît les règles de temps du *Guide du débat* de la LiDUC : elle enchaîne
 les discours d'une ronde, indique quand les questions sont permises et signale
 chaque changement de phase.
