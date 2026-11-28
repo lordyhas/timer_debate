@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Phase alerts vibrate the device. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <application
-        android:label="timer_debate"
+        android:label="Timer LiDUC"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
