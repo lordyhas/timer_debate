@@ -29,7 +29,8 @@ Une seule base de code Flutter pour **Android, iOS, Windows, macOS, Linux et Web
 - **Écran toujours allumé** pendant un discours.
 - **Raccourcis clavier** (desktop et web) : `Espace` démarre ou met en pause,
   `R` réinitialise, `←` `→` changent de discours.
-- Interface **française et anglaise**, thème **clair et sombre**, mise en page
+- Interface **française** par défaut (quelle que soit la langue de l'appareil)
+  ou **anglaise**, thème **clair et sombre**, mise en page
   adaptée au téléphone (portrait et paysage), à la tablette et au desktop.
 - Réglages : temps de grâce (0 à 30 s), alertes, thème, langue, écran allumé.
   Ils sont conservés entre les lancements.
@@ -206,7 +207,8 @@ timing Canadian parliamentary debates under the LiDUC rules.
 - The dial shows protected time (amber) and question time (green), then grace
   and overtime, which keeps counting.
 - POI stopwatch (10 s question, 20 s total), vibration alerts on Android and iOS,
-  screen kept on, keyboard shortcuts (`Space`, `R`, `←` `→`), French and English,
+  screen kept on, keyboard shortcuts (`Space`, `R`, `←` `→`), French by default
+  (whatever the device language) or English,
   light and dark themes.
 
 CI runs analysis and tests on every pull request. Merging into `production`

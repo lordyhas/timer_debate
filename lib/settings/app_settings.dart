@@ -12,7 +12,7 @@ class AppSettings extends Equatable {
     this.warnThirtySeconds = true,
     this.warnTenSeconds = true,
     this.themeMode = ThemeMode.system,
-    this.localeCode,
+    this.localeCode = defaultLocaleCode,
     this.keepScreenOn = true,
     this.lastFormat = const RoundFormat(),
   });
@@ -22,6 +22,10 @@ class AppSettings extends Equatable {
 
   /// Longest allowed grace period, in seconds.
   static const maxGraceSeconds = 30;
+
+  /// Language used until the user picks another one: French, since LiDUC
+  /// debates are mostly held in French.
+  static const defaultLocaleCode = 'fr';
 
   /// Grace period after the speaking time, in seconds (15 by default, as in
   /// the original web timer).
@@ -40,6 +44,7 @@ class AppSettings extends Equatable {
   final ThemeMode themeMode;
 
   /// Language code (`fr`, `en`), or null to follow the device.
+  /// French by default ([defaultLocaleCode]), whatever the device language.
   final String? localeCode;
 
   /// Whether to keep the screen on while a speech is running.
