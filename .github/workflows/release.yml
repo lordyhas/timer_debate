@@ -120,7 +120,7 @@ jobs:
           if-no-files-found: error
 
   windows:
-    name: Windows (installer + zip)
+    name: Windows (installer + portable zip)
     needs: prepare
     runs-on: windows-latest
     steps:
@@ -149,7 +149,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
           Compress-Archive -Path "build\windows\x64\runner\Release\*" `
-            -DestinationPath "dist\timer-liduc-${{ needs.prepare.outputs.tag }}-windows-x64.zip"
+            -DestinationPath "dist\timer-liduc-${{ needs.prepare.outputs.tag }}-windows-portable.zip"
 
       - name: Installer
         shell: pwsh
@@ -229,6 +229,11 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/release-notes.md
+          sparse-checkout-cone-mode: false
+
       - uses: actions/download-artifact@v8
         with:
           name: android
@@ -246,12 +251,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.prepare.outputs.tag }}
+          VERSION: ${{ needs.prepare.outputs.version }}
         run: |
           ls -la dist
+          # "Which file?" table first, then the notes GitHub generates.
+          sed -e "s/{TAG}/$TAG/g" -e "s/{VERSION}/$VERSION/g" \
+            .github/release-notes.md > "$RUNNER_TEMP/notes.md"
           gh release create "$TAG" dist/* \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "Timer LiDUC $TAG" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
             --generate-notes
 
   pages:

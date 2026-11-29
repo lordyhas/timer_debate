@@ -17,7 +17,8 @@ Une seule base de code Flutter pour **Android, iOS, Windows, macOS, Linux et Web
 - **Android, Windows, Linux** : dans les
   [releases GitHub](https://github.com/lordyhas/timer_debate/releases/latest)
   - Android : le fichier `.apk` ;
-  - Windows : l'installateur `TimerLiDUC-Setup-….exe` ;
+  - Windows : l'installateur `TimerLiDUC-Setup-….exe` (recommandé), ou le zip
+    portable `…-windows-portable.zip` à décompresser, sans installation ;
   - Linux : le `.deb` (Ubuntu, Debian) ou l'`AppImage` (toutes distributions).
 
 ## Fonctionnalités
@@ -148,9 +149,12 @@ publié : ni la release, ni le site web.
 | Plateforme | Fichiers de la release |
 |---|---|
 | Android | `timer-liduc-v<version>-android.apk` (signé) |
-| Windows | `TimerLiDUC-Setup-v<version>.exe` (installateur), `timer-liduc-v<version>-windows-x64.zip` |
+| Windows | `TimerLiDUC-Setup-v<version>.exe` (installateur), `timer-liduc-v<version>-windows-portable.zip` (sans installation) |
 | Linux | `timer-liduc_<version>_amd64.deb`, `TimerLiDUC-v<version>-x86_64.AppImage`, `timer-liduc-v<version>-linux-x64.tar.gz` |
 | Web | https://lordyhas.github.io/timer_debate/ (GitHub Pages) |
+
+Chaque release commence par un tableau « Quel fichier télécharger ? » (modèle
+dans `.github/release-notes.md`), suivi des changements générés par GitHub.
 
 Les scripts d'empaquetage sont dans `packaging/` : Inno Setup pour l'installateur
 Windows, et un script pour le `.deb`, l'AppImage et le `.tar.gz` Linux.
@@ -241,7 +245,7 @@ timing Canadian parliamentary debates under the LiDUC rules.
   light and dark themes.
 
 CI runs analysis and tests on every pull request. Merging into `production`
-builds Android (signed APK), Windows (installer and zip) and Linux (.deb,
+builds Android (signed APK), Windows (installer and portable zip) and Linux (.deb,
 AppImage, tar.gz), publishes them as a GitHub Release tagged with the
 `pubspec.yaml` version (bump it first), and deploys the web app to
 https://lordyhas.github.io/timer_debate/.
