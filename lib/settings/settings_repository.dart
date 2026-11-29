@@ -17,6 +17,10 @@ class SettingsRepository {
   static const _warn10 = 'warnTenSeconds';
   static const _theme = 'themeMode';
   static const _locale = 'localeCode';
+
+  // Stored when the user picks the device language, so it is not confused
+  // with "nothing stored yet" (which means the French default).
+  static const _systemLocale = 'system';
   static const _keepOn = 'keepScreenOn';
   static const _govExtended = 'governmentExtended';
   static const _oppExtended = 'oppositionExtended';
@@ -40,7 +44,11 @@ class SettingsRepository {
         (m) => m.name == theme,
         orElse: () => defaults.themeMode,
       ),
-      localeCode: (locale == 'fr' || locale == 'en') ? locale : null,
+      localeCode: switch (locale) {
+        'fr' || 'en' => locale,
+        _systemLocale => null,
+        _ => defaults.localeCode,
+      },
       keepScreenOn: _prefs.getBool(_keepOn) ?? defaults.keepScreenOn,
       lastFormat: RoundFormat(
         governmentExtended: _prefs.getBool(_govExtended) ?? false,
@@ -58,10 +66,7 @@ class SettingsRepository {
       _prefs.setBool(_warn30, settings.warnThirtySeconds),
       _prefs.setBool(_warn10, settings.warnTenSeconds),
       _prefs.setString(_theme, settings.themeMode.name),
-      if (settings.localeCode == null)
-        _prefs.remove(_locale)
-      else
-        _prefs.setString(_locale, settings.localeCode!),
+      _prefs.setString(_locale, settings.localeCode ?? _systemLocale),
       _prefs.setBool(_keepOn, settings.keepScreenOn),
       _prefs.setBool(_govExtended, settings.lastFormat.governmentExtended),
       _prefs.setBool(_oppExtended, settings.lastFormat.oppositionExtended),
