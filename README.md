@@ -10,6 +10,16 @@ Une seule base de code Flutter pour **Android, iOS, Windows, macOS, Linux et Web
 
 > *English summary below.*
 
+## Télécharger
+
+- **Dans le navigateur**, sans rien installer :
+  [lordyhas.github.io/timer_debate](https://lordyhas.github.io/timer_debate/)
+- **Android, Windows, Linux** : dans les
+  [releases GitHub](https://github.com/lordyhas/timer_debate/releases/latest)
+  - Android : le fichier `.apk` ;
+  - Windows : l'installateur `TimerLiDUC-Setup-….exe` ;
+  - Linux : le `.deb` (Ubuntu, Debian) ou l'`AppImage` (toutes distributions).
+
 ## Fonctionnalités
 
 - **Ronde complète** : chaque équipe choisit son format, standard ou allongé
@@ -29,7 +39,8 @@ Une seule base de code Flutter pour **Android, iOS, Windows, macOS, Linux et Web
 - **Écran toujours allumé** pendant un discours.
 - **Raccourcis clavier** (desktop et web) : `Espace` démarre ou met en pause,
   `R` réinitialise, `←` `→` changent de discours.
-- Interface **française et anglaise**, thème **clair et sombre**, mise en page
+- Interface **française** par défaut (quelle que soit la langue de l'appareil)
+  ou **anglaise**, thème **clair et sombre**, mise en page
   adaptée au téléphone (portrait et paysage), à la tablette et au desktop.
 - Réglages : temps de grâce (0 à 30 s), alertes, thème, langue, écran allumé.
   Ils sont conservés entre les lancements.
@@ -102,8 +113,63 @@ flutter build linux --release      # Linux
 flutter build web --release        # Web, dans build/web
 ```
 
-Les builds Android de release sont encore signés avec la clé de debug, comme
-dans le modèle Flutter. Il faudra configurer une clé de release avant de publier.
+### Signature Android
+
+La clé de signature Android de release n'est jamais versionnée.
+
+- **En local**, la clé est lue dans `android/key.properties` (ignoré par git) :
+
+  ```properties
+  storeFile=/chemin/vers/timer-debate-release.jks
+  storePassword=...
+  keyAlias=release
+  keyPassword=...
+  ```
+
+- **En CI**, elle vient des secrets GitHub `KEYSTORE_BASE64`,
+  `KEYSTORE_PASSWORD`, `KEY_ALIAS` et `KEY_PASSWORD`.
+
+Sans ces valeurs, un build de release est signé avec la clé de debug, ce qui
+convient pour tester mais pas pour publier.
+
+## CI/CD et releases
+
+Deux workflows GitHub Actions se trouvent dans `.github/workflows/` :
+
+| Workflow | Déclencheur | Ce qu'il fait |
+|---|---|---|
+| `ci.yml` | chaque pull request, chaque push sur `main` ou `production` | vérifie les traductions générées, `flutter analyze`, `flutter test` |
+| `release.yml` | merge (push) dans `production` | analyse et teste, compile toutes les plateformes, publie la release GitHub `v<version>` et déploie le web sur GitHub Pages |
+| `release.yml` | pull request vers `production` | les mêmes builds, **sans rien publier**, pour vérifier la release avant de merger |
+
+Les plateformes sont compilées en parallèle. Si l'une échoue, rien n'est
+publié : ni la release, ni le site web.
+
+| Plateforme | Fichiers de la release |
+|---|---|
+| Android | `timer-liduc-v<version>-android.apk` (signé) |
+| Windows | `TimerLiDUC-Setup-v<version>.exe` (installateur), `timer-liduc-v<version>-windows-x64.zip` |
+| Linux | `timer-liduc_<version>_amd64.deb`, `TimerLiDUC-v<version>-x86_64.AppImage`, `timer-liduc-v<version>-linux-x64.tar.gz` |
+| Web | https://lordyhas.github.io/timer_debate/ (GitHub Pages) |
+
+Les scripts d'empaquetage sont dans `packaging/` : Inno Setup pour l'installateur
+Windows, et un script pour le `.deb`, l'AppImage et le `.tar.gz` Linux.
+
+L'installateur Windows n'est pas signé. Au premier lancement, Windows SmartScreen
+affiche « Windows a protégé votre ordinateur » : cliquez sur **Informations
+complémentaires**, puis sur **Exécuter quand même**.
+
+Pour publier une version :
+
+1. Augmentez `version` dans `pubspec.yaml`, par exemple de `0.1.1+1` à
+   `0.1.2+2`. Le nombre après `+` est le `versionCode` Android : il doit
+   toujours augmenter.
+2. Mergez ce changement dans `main`.
+3. Ouvrez une pull request de `main` vers `production`. Attendez que les
+   builds passent, puis mergez-la.
+
+Si cette version a déjà été publiée, le workflow échoue volontairement au lieu
+d'écraser l'ancienne release.
 
 ## Structure du projet
 
@@ -135,6 +201,8 @@ lib/
     └── widgets/                # Cadran, frise des discours, commandes, POI
 test/                           # Tests unitaires et de widgets
 docs/                           # Règles LiDUC, architecture et captures d'écran
+.github/workflows/              # CI (analyse + tests) et release multi-plateforme
+packaging/                      # Installateur Windows (Inno Setup), paquets Linux
 ```
 
 L'architecture est décrite dans [docs/architecture.md](docs/architecture.md).
@@ -142,7 +210,8 @@ L'architecture est décrite dans [docs/architecture.md](docs/architecture.md).
 ## Contribuer
 
 1. Créez une branche à partir de `main`.
-2. Gardez `flutter analyze` sans erreur et `flutter test` au vert.
+2. Gardez `flutter analyze` sans erreur et `flutter test` au vert. La CI le
+   vérifie sur chaque pull request.
 3. Documentez les API publiques (`///`). Pour toute règle de temps, citez le
    passage du guide LiDUC.
 4. Les textes de l'interface vont dans `lib/l10n/app_fr.arb` (modèle) et
@@ -167,8 +236,15 @@ timing Canadian parliamentary debates under the LiDUC rules.
 - The dial shows protected time (amber) and question time (green), then grace
   and overtime, which keeps counting.
 - POI stopwatch (10 s question, 20 s total), vibration alerts on Android and iOS,
-  screen kept on, keyboard shortcuts (`Space`, `R`, `←` `→`), French and English,
+  screen kept on, keyboard shortcuts (`Space`, `R`, `←` `→`), French by default
+  (whatever the device language) or English,
   light and dark themes.
+
+CI runs analysis and tests on every pull request. Merging into `production`
+builds Android (signed APK), Windows (installer and zip) and Linux (.deb,
+AppImage, tar.gz), publishes them as a GitHub Release tagged with the
+`pubspec.yaml` version (bump it first), and deploys the web app to
+https://lordyhas.github.io/timer_debate/.
 
 Screenshots are in the [Captures d'écran](#captures-décran) section above.
 

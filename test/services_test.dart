@@ -106,7 +106,17 @@ void main() {
       final settings = repository.load();
       expect(settings.graceSeconds, AppSettings.maxGraceSeconds);
       expect(settings.themeMode, ThemeMode.system);
-      expect(settings.localeCode, isNull);
+      expect(settings.localeCode, AppSettings.defaultLocaleCode);
+    });
+
+    test('French by default, device language kept once chosen', () async {
+      final repository = await fakeSettingsRepository();
+      expect(repository.load().localeCode, 'fr');
+
+      final cubit = SettingsCubit(repository);
+      await cubit.update((s) => s.copyWith(localeCode: () => null));
+      expect(repository.load().localeCode, isNull);
+      await cubit.close();
     });
   });
 
