@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Timer LiDUC
+GenericName=Debate timer
+Comment=Chronomètre de débat parlementaire canadien (LiDUC)
+Comment[en]=Canadian parliamentary debate timer (LiDUC)
+Exec=timer_debate
+Icon=com.lordyhas.timer_debate
+StartupWMClass=com.lordyhas.timer_debate
+Terminal=false
+Categories=Utility;Education;
+Keywords=debate;timer;débat;chronomètre;

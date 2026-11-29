@@ -10,6 +10,16 @@ Une seule base de code Flutter pour **Android, iOS, Windows, macOS, Linux et Web
 
 > *English summary below.*
 
+## Télécharger
+
+- **Dans le navigateur**, sans rien installer :
+  [lordyhas.github.io/timer_debate](https://lordyhas.github.io/timer_debate/)
+- **Android, Windows, Linux** : dans les
+  [releases GitHub](https://github.com/lordyhas/timer_debate/releases/latest)
+  - Android : le fichier `.apk` ;
+  - Windows : l'installateur `TimerLiDUC-Setup-….exe` ;
+  - Linux : le `.deb` (Ubuntu, Debian) ou l'`AppImage` (toutes distributions).
+
 ## Fonctionnalités
 
 - **Ronde complète** : chaque équipe choisit son format, standard ou allongé
@@ -129,18 +139,36 @@ Deux workflows GitHub Actions se trouvent dans `.github/workflows/` :
 | Workflow | Déclencheur | Ce qu'il fait |
 |---|---|---|
 | `ci.yml` | chaque pull request, chaque push sur `main` ou `production` | vérifie les traductions générées, `flutter analyze`, `flutter test` |
-| `release.yml` | merge (push) dans `production` | analyse et teste, compile l'APK Android signé, puis crée la release GitHub `v<version>` avec l'APK |
+| `release.yml` | merge (push) dans `production` | analyse et teste, compile toutes les plateformes, publie la release GitHub `v<version>` et déploie le web sur GitHub Pages |
+| `release.yml` | pull request vers `production` | les mêmes builds, **sans rien publier**, pour vérifier la release avant de merger |
+
+Les plateformes sont compilées en parallèle. Si l'une échoue, rien n'est
+publié : ni la release, ni le site web.
+
+| Plateforme | Fichiers de la release |
+|---|---|
+| Android | `timer-liduc-v<version>-android.apk` (signé) |
+| Windows | `TimerLiDUC-Setup-v<version>.exe` (installateur), `timer-liduc-v<version>-windows-x64.zip` |
+| Linux | `timer-liduc_<version>_amd64.deb`, `TimerLiDUC-v<version>-x86_64.AppImage`, `timer-liduc-v<version>-linux-x64.tar.gz` |
+| Web | https://lordyhas.github.io/timer_debate/ (GitHub Pages) |
+
+Les scripts d'empaquetage sont dans `packaging/` : Inno Setup pour l'installateur
+Windows, et un script pour le `.deb`, l'AppImage et le `.tar.gz` Linux.
+
+L'installateur Windows n'est pas signé. Au premier lancement, Windows SmartScreen
+affiche « Windows a protégé votre ordinateur » : cliquez sur **Informations
+complémentaires**, puis sur **Exécuter quand même**.
 
 Pour publier une version :
 
-1. Augmentez `version` dans `pubspec.yaml`, par exemple de `1.0.0+1` à
-   `1.0.1+2`. Le nombre après `+` est le `versionCode` Android : il doit
+1. Augmentez `version` dans `pubspec.yaml`, par exemple de `0.1.1+1` à
+   `0.1.2+2`. Le nombre après `+` est le `versionCode` Android : il doit
    toujours augmenter.
 2. Mergez ce changement dans `main`.
-3. Ouvrez une pull request de `main` vers `production`, puis mergez-la.
+3. Ouvrez une pull request de `main` vers `production`. Attendez que les
+   builds passent, puis mergez-la.
 
-La release est taguée `v1.0.1`, et l'APK s'appelle `timer-liduc-v1.0.1.apk`. Si
-cette version a déjà été publiée, le workflow échoue volontairement au lieu
+Si cette version a déjà été publiée, le workflow échoue volontairement au lieu
 d'écraser l'ancienne release.
 
 ## Structure du projet
@@ -173,7 +201,8 @@ lib/
     └── widgets/                # Cadran, frise des discours, commandes, POI
 test/                           # Tests unitaires et de widgets
 docs/                           # Règles LiDUC, architecture et captures d'écran
-.github/workflows/              # CI (analyse + tests) et release Android
+.github/workflows/              # CI (analyse + tests) et release multi-plateforme
+packaging/                      # Installateur Windows (Inno Setup), paquets Linux
 ```
 
 L'architecture est décrite dans [docs/architecture.md](docs/architecture.md).
@@ -212,8 +241,10 @@ timing Canadian parliamentary debates under the LiDUC rules.
   light and dark themes.
 
 CI runs analysis and tests on every pull request. Merging into `production`
-builds a signed Android APK and publishes it as a GitHub Release tagged with the
-`pubspec.yaml` version, so bump it first.
+builds Android (signed APK), Windows (installer and zip) and Linux (.deb,
+AppImage, tar.gz), publishes them as a GitHub Release tagged with the
+`pubspec.yaml` version (bump it first), and deploys the web app to
+https://lordyhas.github.io/timer_debate/.
 
 Screenshots are in the [Captures d'écran](#captures-décran) section above.
 
