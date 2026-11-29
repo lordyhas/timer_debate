@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo/logo.svg" width="128" alt="Logo de Timer LiDUC : un chronomètre dont l'anneau montre le temps protégé et les questions permises"></p>
+
 # Timer LiDUC
 
 [![CI](https://github.com/lordyhas/timer_debate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lordyhas/timer_debate/actions/workflows/ci.yml)
@@ -212,7 +214,9 @@ timer_debate/
 │       │                         #   réglages
 │       └── widgets/              # Cadran, frise des discours, commandes, POI
 ├── test/                         # Tests unitaires et de widgets
-├── docs/                         # Règles LiDUC, architecture, captures
+├── assets/logo/                  # Logo (SVG et PNG), source des icônes
+├── tool/generate_logo.py         # Dessine le logo et les icônes web
+├── docs/                         # Règles LiDUC, architecture, logo, captures
 ├── packaging/                    # Installateur Windows, paquets Linux
 ├── .github/                      # CI, release, modèle des notes de release
 ├── android/  ios/                # Projets natifs mobiles

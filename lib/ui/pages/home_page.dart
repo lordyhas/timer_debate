@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import 'free_speech_page.dart';
 import 'round_setup_page.dart';
@@ -39,19 +38,14 @@ class HomePage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  // The app logo (drawn by tool/generate_logo.py); the title
+                  // below already names the app for screen readers.
                   Center(
-                    child: Container(
-                      width: 72,
-                      height: 72,
-                      decoration: BoxDecoration(
-                        color: AppColors.brand.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      child: const Icon(
-                        Icons.timer_outlined,
-                        size: 40,
-                        color: AppColors.brand,
-                      ),
+                    child: Image.asset(
+                      'assets/logo/logo.png',
+                      width: 88,
+                      height: 88,
+                      excludeFromSemantics: true,
                     ),
                   ),
                   const SizedBox(height: 20),
