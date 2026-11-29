@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Packages the Linux release build of Timer LiDUC as:
 #   - timer-liduc-v<version>-linux-x64.tar.gz  (raw bundle)
-#   - timer-liduc_<version>_amd64.deb          (Debian / Ubuntu)
-#   - TimerLiDUC-v<version>-x86_64.AppImage    (any distribution)
+#   - timer-liduc-v<version>-linux-x64.deb      (Debian / Ubuntu)
+#   - timer-liduc-v<version>-linux-x64.AppImage (any distribution)
 #
 # Usage, from the project root, after `flutter build linux --release`:
 #   packaging/linux/build-packages.sh <version> [output-dir]
@@ -51,7 +51,7 @@ Description: Canadian parliamentary debate timer (LiDUC)
  Times every speech of a LiDUC debate round, shows protected time and
  when points of information are allowed, with a POI stopwatch.
 EOF
-dpkg-deb --build --root-owner-group "$DEB" "$OUT/timer-liduc_${VERSION}_amd64.deb"
+dpkg-deb --build --root-owner-group "$DEB" "$OUT/timer-liduc-v$VERSION-linux-x64.deb"
 
 # 3. AppImage: the bundle at the root of the AppDir, started by AppRun.
 APPDIR="$WORK/TimerLiDUC.AppDir"
@@ -70,6 +70,6 @@ curl -fsSL -o "$TOOL" \
 chmod +x "$TOOL"
 # Extract-and-run: CI runners have no FUSE.
 APPIMAGE_EXTRACT_AND_RUN=1 ARCH=x86_64 "$TOOL" --no-appstream "$APPDIR" \
-  "$OUT/TimerLiDUC-v$VERSION-x86_64.AppImage"
+  "$OUT/timer-liduc-v$VERSION-linux-x64.AppImage"
 
 ls -la "$OUT"
