@@ -25,9 +25,10 @@ version iPhone, iPad et Mac est prévue (elle se compile déjà depuis les sourc
 - **Android, Windows, Linux** : dans les
   [releases GitHub](https://github.com/lordyhas/timer_debate/releases/latest)
   - Android : le fichier `.apk` ;
-  - Windows : l'installateur `TimerLiDUC-Setup-….exe` (recommandé), ou le zip
+  - Windows : l'installateur `…-windows-setup.exe` (recommandé), ou le zip
     portable `…-windows-portable.zip` à décompresser, sans installation ;
-  - Linux : le `.deb` (Ubuntu, Debian) ou l'`AppImage` (toutes distributions).
+  - Linux : le `…-linux-x64.deb` (Ubuntu, Debian) ou l'`…-linux-x64.AppImage`
+    (toutes distributions).
 
 ## Fonctionnalités
 
@@ -157,8 +158,8 @@ publié : ni la release, ni le site web.
 | Plateforme | Fichiers de la release |
 |---|---|
 | Android | `timer-liduc-v<version>-android.apk` (signé) |
-| Windows | `TimerLiDUC-Setup-v<version>.exe` (installateur), `timer-liduc-v<version>-windows-portable.zip` (sans installation) |
-| Linux | `timer-liduc_<version>_amd64.deb`, `TimerLiDUC-v<version>-x86_64.AppImage`, `timer-liduc-v<version>-linux-x64.tar.gz` |
+| Windows | `timer-liduc-v<version>-windows-setup.exe` (installateur), `timer-liduc-v<version>-windows-portable.zip` (sans installation) |
+| Linux | `timer-liduc-v<version>-linux-x64.deb`, `timer-liduc-v<version>-linux-x64.AppImage`, `timer-liduc-v<version>-linux-x64.tar.gz` |
 | Web | https://lordyhas.github.io/timer_debate/ (GitHub Pages) |
 
 Chaque release commence par un tableau « Quel fichier télécharger ? » (modèle

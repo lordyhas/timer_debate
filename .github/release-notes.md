@@ -3,10 +3,10 @@
 | Plateforme | Fichier |
 |---|---|
 | **Android** | `timer-liduc-{TAG}-android.apk` |
-| **Windows** (recommandé / recommended) | `TimerLiDUC-Setup-{TAG}.exe` : installateur / installer |
+| **Windows** (recommandé / recommended) | `timer-liduc-{TAG}-windows-setup.exe` : installateur / installer |
 | **Windows** (portable) | `timer-liduc-{TAG}-windows-portable.zip` : décompresser, puis lancer `timer_debate.exe`, sans installation / unzip and run `timer_debate.exe`, no install |
-| **Linux** (Ubuntu, Debian) | `timer-liduc_{VERSION}_amd64.deb` |
-| **Linux** (toutes distributions / any distribution) | `TimerLiDUC-{TAG}-x86_64.AppImage` : rendre exécutable, puis lancer / make it executable and run |
+| **Linux** (Ubuntu, Debian) | `timer-liduc-{TAG}-linux-x64.deb` |
+| **Linux** (toutes distributions / any distribution) | `timer-liduc-{TAG}-linux-x64.AppImage` : rendre exécutable, puis lancer / make it executable and run |
 | **Web** | https://lordyhas.github.io/timer_debate/ |
 
 **Windows** : l'app n'est pas signée. Si SmartScreen affiche « Windows a protégé votre
